@@ -4,11 +4,17 @@ Map of sentinel_alert_rule_lookup, attributes below
 Required:
     - log_analytics_workspace_id
     - name
+Optional:
+    - timeouts (block):
+        - read (optional)
 EOT
 
   type = map(object({
     log_analytics_workspace_id = string
     name                       = string
+    timeouts = optional(object({
+      read = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([
